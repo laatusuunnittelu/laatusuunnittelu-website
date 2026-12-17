@@ -39,7 +39,7 @@ npm test           # layout at 360/390/768/1280px, gallery, metadata
 
 ## DNS switch (Domainkeskus)
 
-Email (`lassi@laatusuunnittelu.fi`, Google Workspace) depends on these records — copy the MX records exactly.
+Email (`lassi@laatusuunnittelu.fi`, Google Workspace) depends on the MX records below. They were copied from the live Wix zone on 2026-12-17, when it had no TXT records (no SPF, DKIM or DMARC).
 
 | Type  | Name | Value |
 |-------|------|-------|
@@ -54,7 +54,7 @@ Email (`lassi@laatusuunnittelu.fi`, Google Workspace) depends on these records �
 | MX 40 | @    | alt3.aspmx.l.google.com |
 | MX 50 | @    | alt4.aspmx.l.google.com |
 
-1. Add the records above in Domainkeskus DNS management.
+1. Right before switching, export or screenshot **every** record in the Wix DNS panel and recreate any not listed here (especially TXT: SPF, `google._domainkey`, DMARC, site verification). Then add the records above in Domainkeskus DNS management.
 2. Change the nameservers from `ns2/ns3.wixdns.net` to Domainkeskus's own.
 3. Wait until `dig laatusuunnittelu.fi` shows the GitHub IPs, then tick **Enforce HTTPS** in Settings → Pages.
 4. Check the site and send a test email to lassi@laatusuunnittelu.fi.

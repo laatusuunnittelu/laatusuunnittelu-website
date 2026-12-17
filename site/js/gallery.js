@@ -53,8 +53,9 @@ if (links.length && 'HTMLDialogElement' in window) {
   // Swipe (touch, pen or mouse drag). A horizontal move of 50px or more changes the photo.
   let startX = null;
   let swiped = false;
-  dialog.addEventListener('pointerdown', (e) => { startX = e.clientX; swiped = false; });
+  dialog.addEventListener('pointerdown', (e) => { if (e.isPrimary) { startX = e.clientX; swiped = false; } });
   dialog.addEventListener('pointerup', (e) => {
+    if (!e.isPrimary) return;
     if (startX === null) return;
     const dx = e.clientX - startX;
     startX = null;
