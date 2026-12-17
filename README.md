@@ -1,0 +1,61 @@
+# laatusuunnittelu.fi
+
+One-page website for Lasu laatusuunnittelu. Plain HTML/CSS with a small gallery script, hosted on GitHub Pages.
+
+```
+site/            ← everything that is published
+  index.html     ← all text content
+  css/style.css
+  js/gallery.js  ← photo viewer (tap, swipe, arrow keys)
+  img/           ← logos, favicon, gallery images (generated)
+assets/source/   ← original logo PNGs
+assets/photos/   ← original project photos (put them here)
+tools/           ← scripts that generate site/img/
+tests/           ← layout, mobile and gallery tests
+```
+
+## Editing
+
+- **Text:** edit `site/index.html` and push to `main`. The site updates in about a minute.
+- **Photos:** put the originals in `assets/photos/` named `<project>-<n>.jpg`
+  (`pien-brewpub-1.jpg`, `sofia-kahvila-2.jpg`, …), then run `npm run images`.
+  To add a new project, add it to `PROJECTS` in `tools/build-images.mjs` and copy one `<figure>` in `index.html`.
+- **Logos:** `npm run logos` re-traces `assets/source/*.png` into SVG.
+
+## Running locally
+
+```bash
+npm install
+npx playwright install chromium webkit   # first time only
+npm run serve      # http://localhost:4173
+npm test           # layout at 360/390/768/1280px, gallery, metadata
+```
+
+## Publishing (one-time setup, repo owner)
+
+1. Repo **Settings → Pages → Source: GitHub Actions**. Every push to `main` then deploys `site/`.
+2. Test at `https://laatusuunnittelu.github.io/laatusuunnittelu-website/`.
+3. When ready for the real domain: **Settings → Pages → Custom domain:** `laatusuunnittelu.fi`, then do the DNS switch below.
+
+## DNS switch (Domainkeskus)
+
+Email (`lassi@laatusuunnittelu.fi`, Google Workspace) depends on these records — copy the MX records exactly.
+
+| Type  | Name | Value |
+|-------|------|-------|
+| A     | @    | 185.199.108.153 |
+| A     | @    | 185.199.109.153 |
+| A     | @    | 185.199.110.153 |
+| A     | @    | 185.199.111.153 |
+| CNAME | www  | laatusuunnittelu.github.io |
+| MX 10 | @    | aspmx.l.google.com |
+| MX 20 | @    | alt1.aspmx.l.google.com |
+| MX 30 | @    | alt2.aspmx.l.google.com |
+| MX 40 | @    | alt3.aspmx.l.google.com |
+| MX 50 | @    | alt4.aspmx.l.google.com |
+
+1. Add the records above in Domainkeskus DNS management.
+2. Change the nameservers from `ns2/ns3.wixdns.net` to Domainkeskus's own.
+3. Wait until `dig laatusuunnittelu.fi` shows the GitHub IPs, then tick **Enforce HTTPS** in Settings → Pages.
+4. Check the site and send a test email to lassi@laatusuunnittelu.fi.
+5. Only then cancel the Wix plan.
