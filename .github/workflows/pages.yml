@@ -1,4 +1,5 @@
-# Publishes the site/ folder to GitHub Pages on every push to main.
+# Builds the site (gallery images from assets/photos/) and publishes it to GitHub Pages
+# on every push to main – including saves from Pages CMS. A failed build leaves the live site as it was.
 # One-time setup by the repo owner: Settings → Pages → Source: "GitHub Actions".
 name: Deploy site
 on:
@@ -20,9 +21,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

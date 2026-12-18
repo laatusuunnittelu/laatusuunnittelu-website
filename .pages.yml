@@ -1,0 +1,34 @@
+# Pages CMS (https://app.pagescms.org) – lets Lasu edit the gallery in the browser.
+# Each save is a commit to main; GitHub Actions then rebuilds and publishes the site (~1 min).
+media:
+  input: assets/photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 25MB
+
+content:
+  - name: gallery
+    label: Galleria
+    type: file
+    path: assets/photos/gallery.json
+    list: true
+    fields:
+      - name: image
+        label: Kuva
+        type: image
+        required: true
+      - name: title
+        label: Otsikko (esim. Pien Brewpub)
+        type: string
+        required: true
+      - name: place
+        label: Paikka (esim. Helsinki)
+        type: string
+      - name: credit
+        label: Kuvaaja (esim. Kuva Emmi K.)
+        type: string
+
+settings:
+  commit:
+    identity: user

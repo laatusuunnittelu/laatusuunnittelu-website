@@ -3,13 +3,15 @@
 One-page website for Lasu laatusuunnittelu. Plain HTML/CSS with a small gallery script, hosted on GitHub Pages.
 
 ```
-site/            ← everything that is published
+site/            ← page source (published via dist/ after `npm run build`)
   index.html     ← all text content
   css/style.css
   js/gallery.js  ← photo viewer (tap, swipe, arrow keys)
-  img/           ← logos, favicon, gallery images (generated)
+  img/           ← logos, favicon
+dist/            ← built site (generated, not in git)
 assets/source/   ← original logo PNGs
-assets/photos/   ← original project photos (put them here)
+assets/photos/   ← original project photos + gallery.json (edited in Pages CMS)
+.pages.yml       ← Pages CMS configuration
 tools/           ← scripts that generate site/img/
 tests/           ← layout, mobile and gallery tests
 ```
@@ -17,9 +19,12 @@ tests/           ← layout, mobile and gallery tests
 ## Editing
 
 - **Text:** edit `site/index.html` and push to `main`. The site updates in about a minute.
-- **Photos:** originals live in `assets/photos/`; their order, captions and photo credits are in
-  `assets/photos/gallery.json`. To add, remove or reorder photos, edit that file (and drop new originals
-  in the folder), then run `npm run images`. It makes the web sizes and rewrites the gallery in `index.html`.
+- **Gallery (the easy way):** sign in at https://app.pagescms.org with GitHub → *Galleria*. Add, remove,
+  reorder photos and edit captions; *Save*. The site updates in about a minute.
+  Behind the scenes: originals live in `assets/photos/`, order and captions in `assets/photos/gallery.json`,
+  and GitHub Actions runs `npm run build`, which makes the web sizes and writes the gallery into the page.
+  If a save breaks something (e.g. a missing photo), the build stops with a message under the repo's
+  *Actions* tab and the live site stays as it was.
 - **Logos:** `npm run logos` re-traces `assets/source/*.png` into SVG.
 
 ## Running locally
@@ -27,13 +32,13 @@ tests/           ← layout, mobile and gallery tests
 ```bash
 npm install
 npx playwright install chromium webkit   # first time only
-npm run serve      # http://localhost:4173 (tests use their own server on 4174)
+npm run serve      # builds, then http://localhost:4173 (tests use their own server on 4174)
 npm test           # layout at 360/390/768/1280px, gallery, metadata
 ```
 
 ## Publishing (one-time setup, repo owner)
 
-1. Repo **Settings → Pages → Source: GitHub Actions**. Every push to `main` then deploys `site/`.
+1. Repo **Settings → Pages → Source: GitHub Actions**. Every push to `main` then builds and deploys `dist/`.
 2. Test at `https://laatusuunnittelu.github.io/laatusuunnittelu-website/`.
 3. When ready for the real domain: **Settings → Pages → Custom domain:** `laatusuunnittelu.fi`, then do the DNS switch below.
 
