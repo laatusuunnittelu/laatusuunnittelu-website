@@ -10,7 +10,7 @@ test('a slightly diagonal touch swipe still changes the photo', async ({ page, b
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: pts[0][0], y: pts[0][1] }] });
   for (const [x, y] of pts.slice(1)) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await expect(page.locator('dialog.lightbox img')).toHaveAttribute('src', /pien-brewpub-2-1600/);
+  await expect(page.locator('dialog.lightbox img')).toHaveAttribute('src', /pien-brewpub-helsinki-2-1600/);
 });
 
 test('keyboard focus ring is visible on the dark lightbox', async ({ page, browserName }) => {
@@ -25,13 +25,13 @@ test('keyboard focus ring is visible on the dark lightbox', async ({ page, brows
 });
 
 for (const id of ['galleria', 'yhteystiedot']) {
-  test(`nav link to ${id} leaves the section title visible below the sticky header`, async ({ page }) => {
+  test(`nav link to ${id} scrolls its section title into view`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('./');
     await page.locator(`header a[href="#${id}"]`).click();
     await page.waitForTimeout(800); // smooth scroll
-    const headerBottom = (await page.locator('header').boundingBox()).height;
     const titleTop = await page.locator(`#${id}-otsikko`).evaluate((e) => e.getBoundingClientRect().top);
-    expect(titleTop).toBeGreaterThanOrEqual(headerBottom - 1);
+    expect(titleTop).toBeGreaterThanOrEqual(0);
+    expect(titleTop).toBeLessThan(740 / 2);
   });
 }

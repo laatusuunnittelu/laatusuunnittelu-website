@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
 const img = (p) => new URL(`../site/img/${p}`, import.meta.url);
-export const PROJECTS = ['pien-brewpub', 'sofia-kahvila', 'kierratyskeskus', 'lemontree-office'];
+const GALLERY = JSON.parse(fs.readFileSync(new URL('../assets/photos/gallery.json', import.meta.url), 'utf8'));
 
 test('logos are traced to cropped SVGs', () => {
   for (const name of ['logo.svg', 'hahmo.svg', 'favicon.svg']) {
@@ -20,7 +20,10 @@ test('stray specks are removed from the illustration', () => {
   expect(h / w).toBeLessThan(1.25);
 });
 
-test('gallery images exist in two sizes and two formats', () => {
-  for (const p of PROJECTS) for (const n of [1, 2]) for (const s of [800, 1600]) for (const f of ['webp', 'jpg'])
-    expect(fs.existsSync(img(`gallery/${p}-${n}-${s}.${f}`)), `${p}-${n}-${s}.${f}`).toBe(true);
+test('every photo in gallery.json has web sizes in two formats', () => {
+  expect(GALLERY.length).toBe(21);
+  for (const { file } of GALLERY) for (const s of [600, 1600]) for (const f of ['webp', 'jpg']) {
+    const name = file.replace(/\.jpg$/, `-${s}.${f}`);
+    expect(fs.existsSync(img(`gallery/${name}`)), name).toBe(true);
+  }
 });

@@ -1,33 +1,44 @@
-// Makes web-sized gallery images from the original photos.
-// Put originals in assets/photos/ named <project>-<n>.jpg (e.g. pien-brewpub-1.jpg), then: npm run images
-// Projects without photos get grey placeholders so the layout can be reviewed.
+// Builds the gallery from assets/photos/gallery.json:
+//  1. web-sized images (600px and 1600px wide, WebP + JPEG) in site/img/gallery/
+//  2. the gallery markup in site/index.html, between <!-- gallery:start --> and <!-- gallery:end -->
+// To add, remove or reorder photos: put the original in assets/photos/, edit gallery.json, run `npm run images`.
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
 
-const SRC = new URL('../assets/photos/', import.meta.url).pathname;
+const PHOTOS = new URL('../assets/photos/', import.meta.url).pathname;
 const OUT = new URL('../site/img/gallery/', import.meta.url).pathname;
-const PROJECTS = { 'pien-brewpub': 'Pien Brewpub', 'sofia-kahvila': 'Sofia Kahvila', kierratyskeskus: 'Kierrätyskeskus', 'lemontree-office': 'Lemontree Office' };
-const SIZES = [800, 1600]; // widths; photos are portrait 3:4
+const INDEX = new URL('../site/index.html', import.meta.url).pathname;
+const SIZES = [600, 1600];
 
-const placeholder = (title, n) =>
-  sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600">
-    <rect width="100%" height="100%" fill="${n % 2 ? '#d6d6d6' : '#9a9a9a'}"/>
-    <text x="600" y="800" font-family="Helvetica, Arial" font-size="64" text-anchor="middle" fill="#111">${title} ${n}</text>
-    <text x="600" y="880" font-family="Helvetica, Arial" font-size="36" text-anchor="middle" fill="#111">kuva tulossa</text></svg>`));
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const gallery = JSON.parse(await fs.readFile(`${PHOTOS}gallery.json`, 'utf8'));
 
+await fs.rm(OUT, { recursive: true, force: true });
 await fs.mkdir(OUT, { recursive: true });
-const originals = await fs.readdir(SRC).catch(() => []);
 
-for (const [slug, title] of Object.entries(PROJECTS)) {
-  for (const n of [1, 2]) {
-    const file = originals.find((f) => f.toLowerCase().startsWith(`${slug}-${n}.`));
-    const src = file ? sharp(`${SRC}${file}`).rotate() : placeholder(title, n);
-    const buf = await src.resize(1600, 2133, { fit: 'cover' }).toBuffer();
-    for (const w of SIZES) {
-      const img = sharp(buf).resize(w);
-      await img.clone().webp({ quality: 78 }).toFile(`${OUT}${slug}-${n}-${w}.webp`);
-      await img.clone().jpeg({ quality: 80, mozjpeg: true }).toFile(`${OUT}${slug}-${n}-${w}.jpg`);
-    }
-    console.log(`${slug}-${n}: ${file ?? 'placeholder'}`);
+const figures = [];
+for (const { file, title, place, credit } of gallery) {
+  const base = file.replace(/\.jpg$/i, '');
+  const src = sharp(`${PHOTOS}${file}`).rotate();
+  const { width, height } = await src.metadata();
+  for (const w of SIZES) {
+    const img = src.clone().resize({ width: Math.min(w, width), withoutEnlargement: true });
+    await img.clone().webp({ quality: 78 }).toFile(`${OUT}${base}-${w}.webp`);
+    await img.clone().jpeg({ quality: 80, mozjpeg: true }).toFile(`${OUT}${base}-${w}.jpg`);
   }
+  const alt = [title, place].filter(Boolean).join(', ');
+  const caption = `${esc(alt)}${credit ? `<span>${esc(credit)}</span>` : ''}`;
+  figures.push(
+    `        <figure><a href="img/gallery/${base}-1600.jpg"${credit ? ` data-credit="${esc(credit)}"` : ''}><picture>` +
+      `<source type="image/webp" srcset="img/gallery/${base}-600.webp 600w, img/gallery/${base}-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw">` +
+      `<img src="img/gallery/${base}-600.jpg" alt="${esc(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async"></picture></a>` +
+      `<figcaption>${caption}</figcaption></figure>`,
+  );
+  console.log(`${base}: ${width}×${height}`);
 }
+
+const html = await fs.readFile(INDEX, 'utf8');
+const marked = /(<!-- gallery:start[^>]*-->)[\s\S]*?(\s*<!-- gallery:end -->)/;
+if (!marked.test(html)) throw new Error('index.html is missing the <!-- gallery:start --> / <!-- gallery:end --> markers');
+await fs.writeFile(INDEX, html.replace(marked, `$1\n${figures.join('\n')}$2`));
+console.log(`${figures.length} photos → site/img/gallery/ and index.html`);

@@ -17,9 +17,9 @@ tests/           ← layout, mobile and gallery tests
 ## Editing
 
 - **Text:** edit `site/index.html` and push to `main`. The site updates in about a minute.
-- **Photos:** put the originals in `assets/photos/` named `<project>-<n>.jpg`
-  (`pien-brewpub-1.jpg`, `sofia-kahvila-2.jpg`, …), then run `npm run images`.
-  To add a new project, add it to `PROJECTS` in `tools/build-images.mjs` and copy one `<figure>` in `index.html`.
+- **Photos:** originals live in `assets/photos/`; their order, captions and photo credits are in
+  `assets/photos/gallery.json`. To add, remove or reorder photos, edit that file (and drop new originals
+  in the folder), then run `npm run images`. It makes the web sizes and rewrites the gallery in `index.html`.
 - **Logos:** `npm run logos` re-traces `assets/source/*.png` into SVG.
 
 ## Running locally

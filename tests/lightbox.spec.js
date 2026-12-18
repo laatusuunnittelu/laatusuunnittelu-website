@@ -11,21 +11,21 @@ test.beforeEach(async ({ page }) => {
 test('tapping a photo opens it large with its caption', async ({ page }) => {
   await page.locator('#galleria a').first().click();
   await expect(dialog(page)).toBeVisible();
-  await expect(shown(page)).toHaveAttribute('src', /pien-brewpub-1-1600\.jpg$/);
-  await expect(dialog(page)).toContainText('Pien Brewpub');
+  await expect(shown(page)).toHaveAttribute('src', /pien-brewpub-helsinki-1-1600\.jpg$/);
+  await expect(dialog(page)).toContainText('Pien Brewpub, Helsinki');
 });
 
 test('arrow keys and buttons move between photos', async ({ page }) => {
   await page.locator('#galleria a').first().click();
   await page.keyboard.press('ArrowRight');
-  await expect(shown(page)).toHaveAttribute('src', /pien-brewpub-2-1600/);
+  await expect(shown(page)).toHaveAttribute('src', /pien-brewpub-helsinki-2-1600/);
   await dialog(page).getByRole('button', { name: 'Seuraava' }).click();
-  await expect(shown(page)).toHaveAttribute('src', /sofia-kahvila-1-1600/);
+  await expect(shown(page)).toHaveAttribute('src', /kierratyskeskus-vantaa-1-1600/);
   await dialog(page).getByRole('button', { name: 'Edellinen' }).click();
-  await expect(shown(page)).toHaveAttribute('src', /pien-brewpub-2-1600/);
+  await expect(shown(page)).toHaveAttribute('src', /pien-brewpub-helsinki-2-1600/);
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('ArrowLeft'); // wraps to the last photo
-  await expect(shown(page)).toHaveAttribute('src', /lemontree-office-2-1600/);
+  await expect(shown(page)).toHaveAttribute('src', /kierratyskeskus-oulunkyla-3-1600/);
 });
 
 test('swiping left shows the next photo', async ({ page }) => {
@@ -36,7 +36,7 @@ test('swiping left shows the next photo', async ({ page }) => {
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.2, y, { steps: 5 });
   await page.mouse.up();
-  await expect(shown(page)).toHaveAttribute('src', /pien-brewpub-2-1600/);
+  await expect(shown(page)).toHaveAttribute('src', /pien-brewpub-helsinki-2-1600/);
 });
 
 test('Escape, close button and backdrop tap all close it; focus returns', async ({ page }) => {
@@ -60,4 +60,10 @@ test('page does not scroll behind the open photo', async ({ page }) => {
   await expect(page.locator('html')).toHaveCSS('overflow', 'hidden');
   await page.keyboard.press('Escape');
   await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
+});
+
+test('photo credit is shown in the large view', async ({ page }) => {
+  await page.locator('#galleria a').nth(2).click();
+  await expect(dialog(page)).toContainText('Kierrätyskeskus, Vantaa');
+  await expect(dialog(page)).toContainText('Kuva Emmi K.');
 });

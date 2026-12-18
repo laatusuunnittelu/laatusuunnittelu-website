@@ -18,36 +18,30 @@
   <link rel="apple-touch-icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#sisalto">Siirry sisältöön</a>
 
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="laatusuunnittelu – etusivu">
-      <img src="img/logo.svg" alt="lasu laatusuunnittelu" width="634" height="306">
-    </a>
-    <nav aria-label="Päävalikko">
+  <header>
+    <div class="topbar">
+      <a href="tel:+358445674986">Lassi Heikkinen&nbsp; +358 44 567 4986</a>
+    </div>
+    <nav class="site-nav" aria-label="Päävalikko">
       <a href="#galleria">galleria</a>
       <a href="#yhteystiedot">yhteystiedot</a>
+      <a class="ig" href="https://www.instagram.com/laatusuunnittelu/" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor"/></svg>
+      </a>
     </nav>
   </header>
 
   <main id="sisalto">
-    <section class="hero">
-      <div class="hero-text">
-        <h1>tila.<br>sisustus.<br>muotoilu.</h1>
-        <p>Tila- ja sisustussuunnittelua, kalusteita, huonekalujen valmistusta ja 3D-visualisointeja. Helsinki.</p>
-      </div>
-      <div class="hero-art">
-        <img src="img/hahmo.svg" alt="" aria-hidden="true" width="1222" height="1490">
-      </div>
-    </section>
-
-    <section id="palvelut" aria-labelledby="palvelut-otsikko">
-      <h2 id="palvelut-otsikko" class="section-title">palvelut</h2>
-      <ul>
+    <section class="hero" aria-label="laatusuunnittelu">
+      <img class="hero-bg" src="img/hahmo.svg" alt="" aria-hidden="true" width="1222" height="1490">
+      <h1><img class="wordmark" src="img/logo.svg" alt="lasu laatusuunnittelu" width="634" height="306"></h1>
+      <ul class="services" aria-label="Palvelut">
         <li>muotoilu</li>
         <li>tila- ja sisustussuunnittelu</li>
         <li>kiinto- ja irtokalustesuunnittelu</li>
@@ -58,31 +52,48 @@
     </section>
 
     <section id="galleria" aria-labelledby="galleria-otsikko">
-      <h2 id="galleria-otsikko" class="section-title">galleria</h2>
-      <div class="gallery">
-        <!-- Kuvat: assets/photos/<projekti>-<n>.jpg → npm run images -->
-        <figure><a href="img/gallery/pien-brewpub-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/pien-brewpub-1-800.webp 800w, img/gallery/pien-brewpub-1-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw"><img src="img/gallery/pien-brewpub-1-800.jpg" alt="Pien Brewpub, Helsinki" width="800" height="1067" loading="lazy"></picture></a><figcaption>Pien Brewpub <span>Helsinki</span></figcaption></figure>
-        <figure><a href="img/gallery/pien-brewpub-2-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/pien-brewpub-2-800.webp 800w, img/gallery/pien-brewpub-2-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw"><img src="img/gallery/pien-brewpub-2-800.jpg" alt="Pien Brewpub, Helsinki" width="800" height="1067" loading="lazy"></picture></a><figcaption>Pien Brewpub <span>Helsinki</span></figcaption></figure>
-        <figure><a href="img/gallery/sofia-kahvila-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/sofia-kahvila-1-800.webp 800w, img/gallery/sofia-kahvila-1-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw"><img src="img/gallery/sofia-kahvila-1-800.jpg" alt="Sofia Kahvila, Helsinki" width="800" height="1067" loading="lazy"></picture></a><figcaption>Sofia Kahvila <span>Helsinki</span></figcaption></figure>
-        <figure><a href="img/gallery/sofia-kahvila-2-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/sofia-kahvila-2-800.webp 800w, img/gallery/sofia-kahvila-2-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw"><img src="img/gallery/sofia-kahvila-2-800.jpg" alt="Sofia Kahvila, Helsinki" width="800" height="1067" loading="lazy"></picture></a><figcaption>Sofia Kahvila <span>Helsinki</span></figcaption></figure>
-        <figure><a href="img/gallery/kierratyskeskus-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-1-800.webp 800w, img/gallery/kierratyskeskus-1-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw"><img src="img/gallery/kierratyskeskus-1-800.jpg" alt="Kierrätyskeskus, Vantaa" width="800" height="1067" loading="lazy"></picture></a><figcaption>Kierrätyskeskus <span>Vantaa</span></figcaption></figure>
-        <figure><a href="img/gallery/kierratyskeskus-2-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-2-800.webp 800w, img/gallery/kierratyskeskus-2-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw"><img src="img/gallery/kierratyskeskus-2-800.jpg" alt="Kierrätyskeskus, Vantaa" width="800" height="1067" loading="lazy"></picture></a><figcaption>Kierrätyskeskus <span>Vantaa</span></figcaption></figure>
-        <figure><a href="img/gallery/lemontree-office-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/lemontree-office-1-800.webp 800w, img/gallery/lemontree-office-1-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw"><img src="img/gallery/lemontree-office-1-800.jpg" alt="Lemontree Office, Helsinki" width="800" height="1067" loading="lazy"></picture></a><figcaption>Lemontree Office <span>Helsinki</span></figcaption></figure>
-        <figure><a href="img/gallery/lemontree-office-2-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/lemontree-office-2-800.webp 800w, img/gallery/lemontree-office-2-1600.webp 1600w" sizes="(min-width: 768px) 25vw, 50vw"><img src="img/gallery/lemontree-office-2-800.jpg" alt="Lemontree Office, Helsinki" width="800" height="1067" loading="lazy"></picture></a><figcaption>Lemontree Office <span>Helsinki</span></figcaption></figure>
+      <h2 id="galleria-otsikko">galleria</h2>
+      <div class="strip-nav">
+        <button type="button" class="strip-prev" aria-label="Edelliset kuvat">←</button>
+        <button type="button" class="strip-next" aria-label="Seuraavat kuvat">→</button>
       </div>
+      <div class="gallery" tabindex="0" aria-label="Projektikuvat, vieritä sivusuunnassa">
+        <!-- gallery:start (generated by `npm run images` from assets/photos/gallery.json – don't edit by hand) -->
+        <figure><a href="img/gallery/pien-brewpub-helsinki-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/pien-brewpub-helsinki-1-600.webp 600w, img/gallery/pien-brewpub-helsinki-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/pien-brewpub-helsinki-1-600.jpg" alt="Pien Brewpub, Helsinki" width="2000" height="1500" loading="lazy" decoding="async"></picture></a><figcaption>Pien Brewpub, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/pien-brewpub-helsinki-2-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/pien-brewpub-helsinki-2-600.webp 600w, img/gallery/pien-brewpub-helsinki-2-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/pien-brewpub-helsinki-2-600.jpg" alt="Pien Brewpub, Helsinki" width="2000" height="1515" loading="lazy" decoding="async"></picture></a><figcaption>Pien Brewpub, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-vantaa-1-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-vantaa-1-600.webp 600w, img/gallery/kierratyskeskus-vantaa-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-vantaa-1-600.jpg" alt="Kierrätyskeskus, Vantaa" width="2000" height="1329" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Vantaa<span>Kuva Emmi K.</span></figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-vantaa-2-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-vantaa-2-600.webp 600w, img/gallery/kierratyskeskus-vantaa-2-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-vantaa-2-600.jpg" alt="Kierrätyskeskus, Vantaa" width="2000" height="1331" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Vantaa<span>Kuva Emmi K.</span></figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-vantaa-3-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-vantaa-3-600.webp 600w, img/gallery/kierratyskeskus-vantaa-3-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-vantaa-3-600.jpg" alt="Kierrätyskeskus, Vantaa" width="2000" height="1331" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Vantaa<span>Kuva Emmi K.</span></figcaption></figure>
+        <figure><a href="img/gallery/sofia-kahvila-helsinki-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/sofia-kahvila-helsinki-1-600.webp 600w, img/gallery/sofia-kahvila-helsinki-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/sofia-kahvila-helsinki-1-600.jpg" alt="Sofia Kahvila, Helsinki" width="1470" height="2000" loading="lazy" decoding="async"></picture></a><figcaption>Sofia Kahvila, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/sofia-kahvila-helsinki-2-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/sofia-kahvila-helsinki-2-600.webp 600w, img/gallery/sofia-kahvila-helsinki-2-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/sofia-kahvila-helsinki-2-600.jpg" alt="Sofia Kahvila, Helsinki" width="2000" height="1444" loading="lazy" decoding="async"></picture></a><figcaption>Sofia Kahvila, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/lemontree-office-helsinki-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/lemontree-office-helsinki-1-600.webp 600w, img/gallery/lemontree-office-helsinki-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/lemontree-office-helsinki-1-600.jpg" alt="Lemontree Office, Helsinki" width="1297" height="2000" loading="lazy" decoding="async"></picture></a><figcaption>Lemontree Office, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/lemontree-office-helsinki-2-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/lemontree-office-helsinki-2-600.webp 600w, img/gallery/lemontree-office-helsinki-2-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/lemontree-office-helsinki-2-600.jpg" alt="Lemontree Office, Helsinki" width="2000" height="1415" loading="lazy" decoding="async"></picture></a><figcaption>Lemontree Office, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/riinak-kampaamo-helsinki-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/riinak-kampaamo-helsinki-1-600.webp 600w, img/gallery/riinak-kampaamo-helsinki-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/riinak-kampaamo-helsinki-1-600.jpg" alt="RiinaK Kampaamo, Helsinki" width="2000" height="1500" loading="lazy" decoding="async"></picture></a><figcaption>RiinaK Kampaamo, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-office-hakaniemi-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-office-hakaniemi-1-600.webp 600w, img/gallery/kierratyskeskus-office-hakaniemi-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-office-hakaniemi-1-600.jpg" alt="Kierrätyskeskus Office, Hakaniemi" width="2000" height="1500" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus Office, Hakaniemi</figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-vantaa-4-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-vantaa-4-600.webp 600w, img/gallery/kierratyskeskus-vantaa-4-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-vantaa-4-600.jpg" alt="Kierrätyskeskus, Vantaa" width="2000" height="1331" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Vantaa<span>Kuva Emmi K.</span></figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-vantaa-5-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-vantaa-5-600.webp 600w, img/gallery/kierratyskeskus-vantaa-5-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-vantaa-5-600.jpg" alt="Kierrätyskeskus, Vantaa" width="2000" height="1331" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Vantaa<span>Kuva Emmi K.</span></figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-vantaa-6-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-vantaa-6-600.webp 600w, img/gallery/kierratyskeskus-vantaa-6-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-vantaa-6-600.jpg" alt="Kierrätyskeskus, Vantaa" width="2000" height="1331" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Vantaa<span>Kuva Emmi K.</span></figcaption></figure>
+        <figure><a href="img/gallery/studio9-helsinki-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/studio9-helsinki-1-600.webp 600w, img/gallery/studio9-helsinki-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/studio9-helsinki-1-600.jpg" alt="Studio9, Helsinki" width="1350" height="2000" loading="lazy" decoding="async"></picture></a><figcaption>Studio9, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/maininki-ystavat-woodcraft-helsinki-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/maininki-ystavat-woodcraft-helsinki-1-600.webp 600w, img/gallery/maininki-ystavat-woodcraft-helsinki-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/maininki-ystavat-woodcraft-helsinki-1-600.jpg" alt="Maininki &amp; Ystävät Woodcraft, Helsinki" width="2000" height="1500" loading="lazy" decoding="async"></picture></a><figcaption>Maininki &amp; Ystävät Woodcraft, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/kauneuspilkku-helsinki-1-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/kauneuspilkku-helsinki-1-600.webp 600w, img/gallery/kauneuspilkku-helsinki-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kauneuspilkku-helsinki-1-600.jpg" alt="Kauneuspilkku, Helsinki" width="1505" height="2000" loading="lazy" decoding="async"></picture></a><figcaption>Kauneuspilkku, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/kauneuspilkku-helsinki-2-1600.jpg"><picture><source type="image/webp" srcset="img/gallery/kauneuspilkku-helsinki-2-600.webp 600w, img/gallery/kauneuspilkku-helsinki-2-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kauneuspilkku-helsinki-2-600.jpg" alt="Kauneuspilkku, Helsinki" width="2000" height="1500" loading="lazy" decoding="async"></picture></a><figcaption>Kauneuspilkku, Helsinki</figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-oulunkyla-1-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-oulunkyla-1-600.webp 600w, img/gallery/kierratyskeskus-oulunkyla-1-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-oulunkyla-1-600.jpg" alt="Kierrätyskeskus, Oulunkylä" width="2000" height="1331" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Oulunkylä<span>Kuva Emmi K.</span></figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-oulunkyla-2-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-oulunkyla-2-600.webp 600w, img/gallery/kierratyskeskus-oulunkyla-2-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-oulunkyla-2-600.jpg" alt="Kierrätyskeskus, Oulunkylä" width="2000" height="1331" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Oulunkylä<span>Kuva Emmi K.</span></figcaption></figure>
+        <figure><a href="img/gallery/kierratyskeskus-oulunkyla-3-1600.jpg" data-credit="Kuva Emmi K."><picture><source type="image/webp" srcset="img/gallery/kierratyskeskus-oulunkyla-3-600.webp 600w, img/gallery/kierratyskeskus-oulunkyla-3-1600.webp 1600w" sizes="(min-width: 768px) 22vw, 62vw"><img src="img/gallery/kierratyskeskus-oulunkyla-3-600.jpg" alt="Kierrätyskeskus, Oulunkylä" width="1331" height="2000" loading="lazy" decoding="async"></picture></a><figcaption>Kierrätyskeskus, Oulunkylä<span>Kuva Emmi K.</span></figcaption></figure>
+        <!-- gallery:end -->
+      </div>
+      <p class="gallery-hint" aria-hidden="true">← pyyhkäise →</p>
     </section>
 
     <section id="yhteystiedot" aria-labelledby="yhteystiedot-otsikko">
-      <h2 id="yhteystiedot-otsikko" class="section-title">yhteystiedot</h2>
-      <div class="contact">
-        <p class="contact-name">Lassi Heikkinen<br><span>Helsinki</span></p>
-        <ul class="contact-links">
-          <li><a href="tel:+358445674986">+358 44 567 4986</a></li>
-          <li><a href="mailto:lassi@laatusuunnittelu.fi">lassi@laatusuunnittelu.fi</a></li>
-          <li><a href="https://www.instagram.com/laatusuunnittelu/" rel="noopener">instagram</a></li>
-        </ul>
-        <p class="contact-id">Y-tunnus 2882669-9</p>
-      </div>
+      <h2 id="yhteystiedot-otsikko">yhteystiedot</h2>
+      <p class="contact-name">Lassi Heikkinen<br><span>Helsinki, Finland</span></p>
+      <dl class="contact">
+        <div><dt>puhelin</dt><dd><a href="tel:+358445674986">+358 44 567 4986</a></dd></div>
+        <div><dt>email</dt><dd><a href="mailto:lassi@laatusuunnittelu.fi">lassi@laatusuunnittelu.fi</a></dd></div>
+        <div><dt>instagram</dt><dd><a href="https://www.instagram.com/laatusuunnittelu/" rel="noopener">@laatusuunnittelu</a></dd></div>
+        <div><dt>Y-tunnus</dt><dd>2882669-9</dd></div>
+      </dl>
     </section>
   </main>
 

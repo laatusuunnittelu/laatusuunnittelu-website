@@ -29,7 +29,18 @@ faster site with a light facelift. Same content as today, no new features.
    migrate to later if that day comes.
 3. Stay on a hosted builder (Wix/Squarespace). Rejected: getting off Wix is the point.
 
-## Design decisions
+## Revision 2026-12-18 (Lasu's feedback) — supersedes the look/sections below
+- **Look "A · like the old one, but cleaner":** close to the old Wix page. Thin black top bar
+  (Lassi Heikkinen + phone), nav top-right (galleria, yhteystiedot, instagram). Hero: the
+  "lasu / laatusuunnittelu" wordmark large and centred, the bearded illustration faint behind
+  it, the six services centred below. Light geometric sans (Jost).
+- **Gallery:** all 21 original photos from the old site (10 projects, captions and
+  "Kuva Emmi K." credits kept, list in `assets/photos/gallery.json`) as a horizontal strip of
+  tall cropped thumbnails, swipeable on phones; tapping opens the full uncropped photo.
+- **Contact:** centred, labelled (puhelin / email / Y-tunnus) like the old site, plus Instagram.
+- **Services:** "arkkitehtuuripienoismallit" replaced by "huonekalujen valmistus".
+
+## Design decisions (v1, 2026-12-17)
 - **Look: "B · Studio"** — white background, black text, thin black rule lines
   (technical-drawing feel), large lowercase headings in Space Grotesk. The script
   "lasu" logo sits top-left and provides the warmth against the strict grid.
