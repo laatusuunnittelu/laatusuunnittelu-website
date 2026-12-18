@@ -106,7 +106,7 @@ test('card colours come from site.json; text colour adapts to light or dark back
   expect(html).toContain('--contact: #ffffff');
   expect(html).toMatch(/class="hero[^"]*\bon-dark\b/);
   expect(html).toMatch(/id="yhteystiedot"[^>]*class="[^"]*\bon-light\b/);
-  expect(html).toMatch(/id="yhteystiedot"[^>]*class="[^"]*\bcard-on-dark\b/); // lets CSS keep the heading visible
+  expect(html).toMatch(/id="yhteystiedot"[^>]*class="[^"]*\bheading-accent\b/); // dark blue heading stands out on white
 });
 
 test('default colours: mint card with dark text, dark contact card with light text', () => {
@@ -159,4 +159,77 @@ test('Pages CMS labels and messages containing " #" are quoted (YAML would cut t
   const cfg = fs.readFileSync(path.join(ROOT, '.pages.yml'), 'utf8');
   const bad = cfg.split('\n').filter((l) => /^\s*(label|message):/.test(l) && / #/.test(l) && !/:\s*['"]/.test(l));
   expect(bad).toEqual([]);
+});
+
+// --- review findings 2026-12-18 (bin/review, gemini-4-neon-high) ---
+const buildWith = (overrides, gallery) => {
+  const dir = tmp();
+  const c = path.join(dir, 'site.json');
+  const site = { ...SITE, ...overrides };
+  for (const [k, v] of Object.entries(overrides)) if (v === undefined) delete site[k];
+  fs.writeFileSync(c, JSON.stringify(site));
+  let g = onePhoto(dir);
+  if (gallery) { g = path.join(dir, 'g2.json'); fs.writeFileSync(g, JSON.stringify(gallery)); }
+  build(g, path.join(dir, 'out'), c);
+  return fs.readFileSync(path.join(dir, 'out/index.html'), 'utf8');
+};
+
+test('captions with $-patterns or {{…}} are inserted literally', () => {
+  const html = buildWith({}, [{ image: '/photos/pien-brewpub-helsinki-1.jpg', title: "A $' $& B {{services}}", place: 'Helsinki' }]);
+  expect(html).toContain("alt=\"A $' $&amp; B {{services}}, Helsinki\"");
+  expect(html.match(/<\/html>/g)).toHaveLength(1);
+});
+
+for (const [phone, ok] of [['soita', false], ['+358 44 567 4986 (9-17)', false], ['044-567 4986', true]]) {
+  test(`phone "${phone}" is ${ok ? 'accepted' : 'rejected'}`, () => {
+    if (ok) expect(buildWith({ phone })).toContain('href="tel:0445674986"');
+    else expect(() => buildWith({ phone })).toThrow(/phone/);
+  });
+}
+
+for (const [ig, want] of [['https://www.instagram.com/laatusuunnittelu/?igsh=abc', 'laatusuunnittelu'], ['instagram.com/lasu.design', 'lasu.design'], ['@lasu_1', 'lasu_1']]) {
+  test(`instagram "${ig}" becomes /${want}/`, () => {
+    expect(buildWith({ instagram: ig })).toContain(`href="https://www.instagram.com/${want}/"`);
+  });
+}
+for (const ig of ['@', 'https://www.instagram.com/', 'ei käyttäjä']) {
+  test(`instagram "${ig}" is rejected`, () => expect(() => buildWith({ instagram: ig })).toThrow(/instagram/));
+}
+
+test('email: a pasted "mailto:" is dropped; an invalid address is rejected', () => {
+  expect(buildWith({ email: 'mailto:testi@example.fi' })).toContain('href="mailto:testi@example.fi"');
+  expect(() => buildWith({ email: 'ei sähköposti' })).toThrow(/email/);
+});
+
+for (const key of ['services', 'instagram', 'phone', 'card_color']) {
+  test(`a missing "${key}" key stops the build`, () => expect(() => buildWith({ [key]: undefined })).toThrow(new RegExp(key)));
+}
+
+test('text tone picks whichever of white or ink contrasts more (olive preset → white text)', () => {
+  expect(buildWith({ card_color: '#6b7a4f' })).toMatch(/class="hero on-dark"/);
+});
+
+test('contact heading uses the card colour only when it contrasts enough with the contact card', () => {
+  expect(buildWith({})).toMatch(/id="yhteystiedot" class="[^"]*\bheading-accent\b/);
+  expect(buildWith({ card_color: '#808080', contact_color: '#6b7a4f' })).toMatch(/id="yhteystiedot" class="[^"]*\bheading-plain\b/);
+});
+
+test('image sizes hint matches the grid (2 columns, 4 from 900px)', () => {
+  expect(buildWith({})).toContain('sizes="(min-width: 900px) 23vw, 46vw"');
+});
+
+test('a photo credit shows on its own line under the caption', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'site/css/style.css'), 'utf8');
+  expect(css).toMatch(/\.gallery figcaption span\s*\{[^}]*display:\s*block/);
+});
+
+test('a long email address does not make the phone page scroll sideways', async ({ page }) => {
+  const dir = tmp();
+  const c = path.join(dir, 'site.json');
+  fs.writeFileSync(c, JSON.stringify({ ...SITE, email: 'etunimi.sukunimi.pitka@laatusuunnittelu.fi' }));
+  build(onePhoto(dir), path.join(dir, 'out'), c);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('file://' + path.join(dir, 'out/index.html'));
+  const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  expect(sw).toBeLessThanOrEqual(iw);
 });
