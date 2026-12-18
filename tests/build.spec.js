@@ -154,3 +154,9 @@ test('build stops with a clear message on an invalid colour', () => {
   fs.writeFileSync(c, JSON.stringify({ ...SITE, card_color: 'punainen' }));
   expect(() => build(onePhoto(dir), path.join(dir, 'out'), c)).toThrow(/card_color/);
 });
+
+test('Pages CMS labels and messages containing " #" are quoted (YAML would cut them off as comments)', () => {
+  const cfg = fs.readFileSync(path.join(ROOT, '.pages.yml'), 'utf8');
+  const bad = cfg.split('\n').filter((l) => /^\s*(label|message):/.test(l) && / #/.test(l) && !/:\s*['"]/.test(l));
+  expect(bad).toEqual([]);
+});
