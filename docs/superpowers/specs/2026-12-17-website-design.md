@@ -29,6 +29,15 @@ faster site with a light facelift. Same content as today, no new features.
    migrate to later if that day comes.
 3. Stay on a hosted builder (Wix/Squarespace). Rejected: getting off Wix is the point.
 
+## Revision 2026-12-18 (afternoon): look "Minttu" (mockup 04f) goes live
+
+- Header: only an "Ota yhteyttä" button (no text links, no top bar).
+- Mint card (#bfe8d6, rounded): the wordmark big and centred, the bearded figure behind it at 7 % opacity, then "Kahviloista toimistoihin." and a one-line intro.
+- Services as grey chips under the card.
+- Gallery "Töitä": grid of rounded square photos, 2 columns on phones, 4 from 900 px; tap opens the lightbox.
+- Contact: dark rounded card, "Moi!" + "Kerro ideastasi, niin suunnitellaan lisää.", big link buttons (phone, email, instagram), company line. No footer logo.
+- Photo credits removed from the gallery at Lasu's request.
+
 ## Revision 2026-12-18 (Lasu's feedback) — supersedes the look/sections below
 - **Look "A · like the old one, but cleaner":** close to the old Wix page. Thin black top bar
   (Lassi Heikkinen + phone), nav top-right (galleria, yhteystiedot, instagram). Hero: the

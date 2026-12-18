@@ -24,8 +24,8 @@ test('keyboard focus ring is visible on the dark lightbox', async ({ page, brows
   expect(color).toBe('rgb(255, 255, 255)');
 });
 
-for (const id of ['galleria', 'yhteystiedot']) {
-  test(`nav link to ${id} scrolls its section title into view`, async ({ page }) => {
+for (const id of ['yhteystiedot']) {
+  test(`header button to ${id} scrolls its section title into view`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('./');
     await page.locator(`header a[href="#${id}"]`).click();

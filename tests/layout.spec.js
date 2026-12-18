@@ -30,8 +30,8 @@ for (const width of WIDTHS) {
     });
 
     test('header fits on one line', async ({ page }) => {
-      const h = await page.locator('.site-nav').boundingBox();
-      expect(h.height).toBeLessThan(70);
+      const h = await page.locator('header').boundingBox();
+      expect(h.height).toBeLessThan(90);
     });
 
     test('service names stay inside their cells', async ({ page }) => {
@@ -69,43 +69,49 @@ test('all local asset URLs are relative (works under a subpath)', () => {
 });
 
 for (const width of [390, 1280]) {
-  test(`${width}px: wordmark is centred first, illustration faint behind it`, async ({ page }) => {
+  test(`${width}px: wordmark big in the mint card, figure very faint behind it`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('./');
+    const card = page.locator('.hero');
+    await expect(card).toHaveCSS('background-color', 'rgb(191, 232, 214)');
+    const c = await card.boundingBox();
     const wm = await page.locator('.hero .wordmark').boundingBox();
     const art = await page.locator('.hero .hero-bg').boundingBox();
-    expect(Math.abs(wm.x + wm.width / 2 - width / 2)).toBeLessThan(4);          // centred
-    expect(wm.y).toBeLessThan(260);                                              // near the top, before anything else
-    expect(art.y).toBeLessThan(wm.y + wm.height); expect(art.y + art.height).toBeGreaterThan(wm.y); // overlaps
+    expect(Math.abs(wm.x + wm.width / 2 - (c.x + c.width / 2))).toBeLessThan(4);   // centred in the card
+    expect(wm.width).toBeGreaterThan(Math.min(280, c.width * 0.6));                 // big
+    expect(wm.y).toBeGreaterThan(c.y); expect(wm.y + wm.height).toBeLessThan(c.y + c.height); // inside the card
+    expect(art.y).toBeLessThan(wm.y + wm.height); expect(art.y + art.height).toBeGreaterThan(wm.y); // behind the logo
     const op = await page.locator('.hero .hero-bg').evaluate((e) => parseFloat(getComputedStyle(e).opacity));
-    expect(op).toBeLessThan(0.25);                                               // faint
+    expect(op).toBeLessThan(0.1);
     await expect(page.locator('.hero .hero-bg')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.hero h2, .hero p').first()).toBeVisible();
+    await expect(card).toContainText('Kahviloista toimistoihin.');
   });
 }
 
-test('gallery strip scrolls sideways inside itself, not the page', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+for (const [width, cols] of [[390, 2], [1280, 4]]) {
+  test(`${width}px: gallery is a grid of ${cols} columns of square photos`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('./');
+    const n = await page.locator('.gallery').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    expect(n).toBe(cols);
+    const box = await page.locator('.gallery img').first().boundingBox();
+    expect(Math.abs(box.width - box.height)).toBeLessThan(2);
+    const [sw, cw] = await page.locator('.gallery').evaluate((e) => [e.scrollWidth, e.clientWidth]);
+    expect(sw).toBeLessThanOrEqual(cw);
+  });
+}
+
+test('header has only the "Ota yhteyttä" button, no text links', async ({ page }) => {
   await page.goto('./');
-  const strip = page.locator('.gallery');
-  const [sw, cw] = await strip.evaluate((e) => [e.scrollWidth, e.clientWidth]);
-  expect(sw).toBeGreaterThan(cw * 3);
-  await strip.evaluate((e) => e.scrollBy(400, 0));
-  await expect.poll(() => strip.evaluate((e) => e.scrollLeft)).toBeGreaterThan(0);
-  const [psw, piw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
-  expect(psw).toBeLessThanOrEqual(piw);
+  await expect(page.locator('header a')).toHaveCount(1);
+  await expect(page.locator('header a')).toHaveText('Ota yhteyttä');
+  await expect(page.locator('header a')).toHaveAttribute('href', '#yhteystiedot');
 });
 
-test('top bar phone number is a call link', async ({ page }) => {
+test('contact block greets and invites', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('.topbar a[href="tel:+358445674986"]')).toBeVisible();
-});
-
-test('desktop: arrow buttons move the photo strip', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('./');
-  const strip = page.locator('.gallery');
-  await page.getByRole('button', { name: 'Seuraavat kuvat' }).click();
-  await expect.poll(() => strip.evaluate((e) => e.scrollLeft)).toBeGreaterThan(300);
-  await page.getByRole('button', { name: 'Edelliset kuvat' }).click();
-  await expect.poll(() => strip.evaluate((e) => e.scrollLeft)).toBeLessThan(50);
+  await expect(page.locator('#yhteystiedot-otsikko')).toHaveText('Moi!');
+  await expect(page.locator('#yhteystiedot')).toContainText('Kerro ideastasi, niin suunnitellaan lisää.');
+  await expect(page.locator('#yhteystiedot img')).toHaveCount(0);
 });

@@ -2,12 +2,6 @@
 // Without JavaScript the gallery links simply open the large image.
 const links = [...document.querySelectorAll('#galleria a')];
 
-// Arrow buttons for the photo strip (desktop; phones swipe). Scrolls about one screenful.
-const strip = document.querySelector('.gallery');
-for (const [sel, dir] of [['.strip-prev', -1], ['.strip-next', 1]]) {
-  document.querySelector(sel)?.addEventListener('click', () => strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: 'smooth' }));
-}
-
 if (links.length && 'HTMLDialogElement' in window) {
   const dialog = document.createElement('dialog');
   dialog.className = 'lightbox';

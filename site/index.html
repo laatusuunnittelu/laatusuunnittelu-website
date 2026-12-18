@@ -25,60 +25,48 @@
   <a class="skip" href="#sisalto">Siirry sisältöön</a>
 
   <header>
-    <div class="topbar">
-      <a href="tel:+358445674986">Lassi Heikkinen&nbsp; +358 44 567 4986</a>
-    </div>
-    <nav class="site-nav" aria-label="Päävalikko">
-      <a href="#galleria">galleria</a>
-      <a href="#yhteystiedot">yhteystiedot</a>
-      <a class="ig" href="https://www.instagram.com/laatusuunnittelu/" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor"/></svg>
-      </a>
-    </nav>
+    <a class="btn" href="#yhteystiedot">Ota yhteyttä</a>
   </header>
 
   <main id="sisalto">
     <section class="hero" aria-label="laatusuunnittelu">
       <img class="hero-bg" src="img/hahmo.svg" alt="" aria-hidden="true" width="1222" height="1490">
       <h1><img class="wordmark" src="img/logo.svg" alt="lasu laatusuunnittelu" width="634" height="306"></h1>
-      <ul class="services" aria-label="Palvelut">
-        <li>muotoilu</li>
-        <li>tila- ja sisustussuunnittelu</li>
-        <li>kiinto- ja irtokalustesuunnittelu</li>
-        <li>sisustustoteutukset</li>
-        <li>huonekalujen valmistus</li>
-        <li>3D-mallinnus ja visualisoinnit</li>
-      </ul>
+      <p class="lead">Kahviloista toimistoihin.</p>
+      <p class="intro">Tila- ja sisustussuunnittelua, kalusteita ja huonekalujen valmistusta Helsingissä.</p>
     </section>
 
+    <ul class="services" aria-label="Palvelut">
+      <li>muotoilu</li>
+      <li>tila- ja sisustussuunnittelu</li>
+      <li>kiinto- ja irtokalustesuunnittelu</li>
+      <li>sisustustoteutukset</li>
+      <li>huonekalujen valmistus</li>
+      <li>3D-mallinnus ja visualisoinnit</li>
+    </ul>
+
     <section id="galleria" aria-labelledby="galleria-otsikko">
-      <h2 id="galleria-otsikko">galleria</h2>
-      <div class="strip-nav">
-        <button type="button" class="strip-prev" aria-label="Edelliset kuvat">←</button>
-        <button type="button" class="strip-next" aria-label="Seuraavat kuvat">→</button>
-      </div>
-      <div class="gallery" tabindex="0" aria-label="Projektikuvat, vieritä sivusuunnassa">
+      <h2 id="galleria-otsikko">Töitä</h2>
+      <div class="gallery">
         <!-- gallery:start (filled in by `npm run build` from assets/photos/gallery.json – edit the gallery in Pages CMS) -->
         <!-- gallery:end -->
       </div>
-      <p class="gallery-hint" aria-hidden="true">← pyyhkäise →</p>
     </section>
 
     <section id="yhteystiedot" aria-labelledby="yhteystiedot-otsikko">
-      <h2 id="yhteystiedot-otsikko">yhteystiedot</h2>
-      <p class="contact-name">Lassi Heikkinen<br><span>Helsinki, Finland</span></p>
-      <dl class="contact">
-        <div><dt>puhelin</dt><dd><a href="tel:+358445674986">+358 44 567 4986</a></dd></div>
-        <div><dt>email</dt><dd><a href="mailto:lassi@laatusuunnittelu.fi">lassi@laatusuunnittelu.fi</a></dd></div>
-        <div><dt>instagram</dt><dd><a href="https://www.instagram.com/laatusuunnittelu/" rel="noopener">@laatusuunnittelu</a></dd></div>
-        <div><dt>Y-tunnus</dt><dd>2882669-9</dd></div>
-      </dl>
+      <div>
+        <h2 id="yhteystiedot-otsikko">Moi!</h2>
+        <p class="invite">Kerro ideastasi, niin suunnitellaan lisää.</p>
+      </div>
+      <div class="contact-links">
+        <a href="tel:+358445674986">+358 44 567 4986</a>
+        <a href="mailto:lassi@laatusuunnittelu.fi">lassi@laatusuunnittelu.fi</a>
+        <a href="https://www.instagram.com/laatusuunnittelu/" rel="noopener">instagram</a>
+        <p class="company">Lassi Heikkinen · Helsinki · <span class="nowrap">Y-tunnus 2882669-9</span></p>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>© 2026 laatusuunnittelu</p>
-  </footer>
   <script src="js/gallery.js" defer></script>
 </body>
 </html>

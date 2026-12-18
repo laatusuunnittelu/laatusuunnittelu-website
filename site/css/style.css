@@ -1,94 +1,83 @@
-/* laatusuunnittelu – look "A": close to the old site, cleaner. White, black, light Jost. Mobile first. */
+/* laatusuunnittelu – look "Minttu" (mockup 04f): white page, mint card with the wordmark, figure faint behind it. Mobile first. */
 :root {
-  --ink: #111;
-  --paper: #fff;
-  --muted: #666;
-  --pad: clamp(16px, 4vw, 40px);
+  --ink: #121212;
+  --mint: #bfe8d6;
+  --muted: #5f6b66;
+  --pad: clamp(16px, 4vw, 48px);
   --font: "Jost", "Futura", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 300 1.0625rem/1.6 var(--font);
-  text-align: center;
-  overflow-wrap: break-word;
-}
+body { margin: 0; background: #fff; color: var(--ink); font: 300 1.0625rem/1.6 var(--font); overflow-wrap: break-word; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 4px; }
-h1, h2 { margin: 0; font-weight: 400; }
+h1, h2 { margin: 0; }
 
 .skip { position: absolute; left: -9999px; display: inline-block; padding: 12px 16px; }
-.skip:focus { left: var(--pad); top: 8px; z-index: 10; background: var(--paper); outline: 2px solid var(--ink); }
+.skip:focus { left: var(--pad); top: 8px; z-index: 10; background: #fff; outline: 2px solid var(--ink); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* Top bar + nav */
-.topbar { background: var(--ink); color: var(--paper); font-size: 0.875rem; letter-spacing: 0.06em; }
-.topbar a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; }
-.topbar :focus-visible { outline-color: var(--paper); outline-offset: -4px; }
-.site-nav { display: flex; justify-content: flex-end; align-items: center; gap: 2px; padding: 4px var(--pad) 0; }
-.site-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 10px; font-size: 1rem; }
-.site-nav .ig { padding: 0; }
+/* Header: just the contact button */
+header { display: flex; justify-content: flex-end; padding: 16px var(--pad); }
+.btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px;
+  background: var(--ink); color: #fff; font-size: 1rem; font-weight: 400;
+}
+.btn:hover { background: #333; }
 
-/* Hero: wordmark first, illustration faint behind, services below */
-.hero { position: relative; isolation: isolate; padding: 24px var(--pad) 56px; overflow: hidden; }
+/* Mint card: wordmark big, figure very faint behind it */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin: 0 var(--pad); padding: 56px 24px 48px; border-radius: 28px;
+  background: var(--mint); text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
 .hero-bg {
-  position: absolute; z-index: -1; left: 50%; top: 8px; transform: translateX(-50%);
-  height: calc(100% - 16px); width: auto; max-width: none; opacity: 0.09; pointer-events: none;
+  position: absolute; z-index: -1; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  height: 92%; width: auto; max-width: none; opacity: 0.07; mix-blend-mode: multiply; pointer-events: none;
 }
-.wordmark { width: min(78vw, 460px); margin: 0 auto; }
-.services { list-style: none; margin: 32px 0 0; padding: 0; font-size: 1.0625rem; line-height: 1.85; }
+.wordmark { width: min(78vw, 520px); }
+.lead { margin: 28px 0 0; font-weight: 500; font-size: clamp(1.625rem, 5vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+.intro { margin: 8px auto 0; max-width: 34ch; color: #2c3a34; font-size: 1rem; }
 
-/* Section titles */
-section > h2 { font-size: 1.25rem; font-weight: 500; margin-bottom: 20px; }
-#galleria { padding: 40px 0 24px; }
-#yhteystiedot { padding: 48px var(--pad) 56px; }
+/* Services as chips */
+.services { list-style: none; margin: 0; padding: 28px var(--pad); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.services li { background: #f2f4f3; border-radius: 99px; padding: 8px 16px; font-size: 1rem; line-height: 1.4; }
 
-/* Gallery: one strip of tall photos, swipe / scroll sideways */
-.gallery {
-  display: flex; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 0 var(--pad) 8px;
-  scrollbar-width: thin;
-}
-.gallery figure { flex: 0 0 62vw; max-width: 320px; margin: 0; scroll-snap-align: start; }
-.gallery a { display: block; overflow: hidden; }
-.gallery img { width: 100%; aspect-ratio: 1 / 2; object-fit: cover; transition: transform .4s ease; }
+/* Gallery: grid of rounded square photos */
+section > h2 { font-weight: 500; font-size: 1.75rem; }
+#galleria h2 { margin: 24px var(--pad) 16px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 var(--pad); }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery a, .gallery picture { display: block; }
+.gallery a { border-radius: 18px; overflow: hidden; }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
 .gallery a:hover img { transform: scale(1.03); }
-.gallery figcaption { padding: 8px 4px 0; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
-.gallery figcaption span { display: block; }
-.strip-nav { display: none; }
-.gallery-hint { margin: 8px 0 0; font-size: 1rem; color: var(--muted); }
+.gallery figcaption { padding: 6px 4px 0; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
 
-/* Contact */
-.contact-name { margin: 0 0 24px; font-size: 1.25rem; }
-.contact-name span { font-size: 1rem; color: var(--muted); }
-.contact { margin: 0; display: grid; gap: 14px; }
-.contact dt { font-size: 1rem; font-weight: 500; }
-.contact dd { margin: 0; }
-.contact dd a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 1.125rem; }
+/* Contact: dark card */
+#yhteystiedot {
+  margin: 56px var(--pad) 40px; padding: 36px 24px; border-radius: 28px;
+  background: var(--ink); color: #fff; display: grid; gap: 24px;
+}
+#yhteystiedot h2 { color: var(--mint); margin-bottom: 8px; }
+.invite { margin: 0; color: #ccc; }
+.contact-links { display: grid; gap: 10px; }
+.contact-links a {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 56px; padding: 12px 18px; border-radius: 16px; background: #262626; font-size: 1.125rem;
+}
+.contact-links a::after { content: "→"; }
+.contact-links a:hover { background: #333; }
+#yhteystiedot :focus-visible { outline-color: var(--mint); }
+.company { margin: 8px 0 0; color: #9aa; font-size: 1rem; }
 
-.site-footer { padding: 24px var(--pad) 32px; color: var(--muted); font-size: 1rem; }
-.site-footer p { margin: 0; }
-
-@media (min-width: 768px) {
-  .hero { padding: 40px var(--pad) 80px; }
-  .wordmark { width: min(46vw, 520px); }
-  .gallery figure { flex-basis: 22vw; }
-  .gallery-hint { display: none; }
-  #galleria { position: relative; }
-  .strip-nav { display: block; }
-  .strip-nav button {
-    position: absolute; z-index: 2; top: 50%; width: 48px; height: 48px; border: 0; border-radius: 50%;
-    background: rgba(255, 255, 255, .9); color: var(--ink); font: 400 1.25rem/1 var(--font); cursor: pointer;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
-  }
-  .strip-nav button:hover { background: #fff; }
-  .strip-prev { left: 12px; }
-  .strip-next { right: 12px; }
+@media (min-width: 900px) {
+  .hero { padding: 72px 24px 64px; }
+  .services { justify-content: flex-start; }
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+  #yhteystiedot { grid-template-columns: 1fr 1fr; align-items: start; padding: 40px; }
 }
 
 /* Lightbox */
@@ -121,3 +110,4 @@ section > h2 { font-size: 1.25rem; font-weight: 500; margin-bottom: 20px; }
   html { scroll-behavior: auto; }
   .gallery img { transition: none; }
 }
+.nowrap { white-space: nowrap; }
