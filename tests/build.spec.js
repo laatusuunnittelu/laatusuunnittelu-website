@@ -5,8 +5,14 @@ import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const build = (gallery, out) =>
-  execFileSync('node', ['tools/build.mjs', '--gallery', gallery, '--out', out], { cwd: ROOT, encoding: 'utf8', stdio: 'pipe' });
+const build = (gallery, out, content) =>
+  execFileSync('node', ['tools/build.mjs', '--gallery', gallery, '--out', out, ...(content ? ['--content', content] : [])], { cwd: ROOT, encoding: 'utf8', stdio: 'pipe' });
+const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
+const onePhoto = (dir) => {
+  const g = path.join(dir, 'g.json');
+  fs.writeFileSync(g, JSON.stringify([{ image: '/photos/pien-brewpub-helsinki-1.jpg', title: 'Pien Brewpub', place: 'Helsinki' }]));
+  return g;
+};
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lasu-build-'));
 
 test.describe.configure({ mode: 'serial' });
@@ -55,4 +61,37 @@ test('build stops with a clear message when gallery.json is not valid JSON', () 
   const g = path.join(dir, 'g.json');
   fs.writeFileSync(g, '[{ "image": "/photos/a.jpg", }');
   expect(() => build(g, path.join(dir, 'out'))).toThrow(/gallery\.json|JSON/);
+});
+
+test('every page text in content/site.json is editable in Pages CMS', () => {
+  const cfg = fs.readFileSync(path.join(ROOT, '.pages.yml'), 'utf8');
+  expect(cfg).toMatch(/path: content\/site\.json/);
+  for (const key of Object.keys(SITE)) expect(cfg, key).toMatch(new RegExp(`- name: ${key}\\b`));
+  for (const key of ['lead', 'intro', 'services', 'gallery_title', 'contact_title', 'contact_text', 'phone', 'email', 'instagram', 'business_id', 'seo_title', 'seo_description'])
+    expect(Object.keys(SITE)).toContain(key);
+});
+
+test('build fills the page texts from site.json, escaped, with working links', () => {
+  const dir = tmp();
+  const c = path.join(dir, 'site.json');
+  fs.writeFileSync(c, JSON.stringify({ ...SITE, lead: 'Testi & <b>otsikko</b>', services: ['eka', 'toka'], phone: '+358 40 123 4567',
+    email: 'testi@example.fi', instagram: '@testi', contact_text: 'Soita!', seo_title: 'Otsikko T' }));
+  build(onePhoto(dir), path.join(dir, 'out'), c);
+  const html = fs.readFileSync(path.join(dir, 'out/index.html'), 'utf8');
+  expect(html).toContain('Testi &amp; &lt;b>otsikko&lt;/b>');
+  expect(html).toMatch(/<li>eka<\/li>\s*<li>toka<\/li>/);
+  expect(html).toContain('href="tel:+358401234567"');
+  expect(html).toContain('>+358 40 123 4567<');
+  expect(html).toContain('href="mailto:testi@example.fi"');
+  expect(html).toContain('href="https://www.instagram.com/testi/"');
+  expect(html).toContain('Soita!');
+  expect(html).toContain('<title>Otsikko T</title>');
+  expect(html).not.toContain('{{');
+});
+
+test('build stops with a clear message when a page text is missing', () => {
+  const dir = tmp();
+  const c = path.join(dir, 'site.json');
+  fs.writeFileSync(c, JSON.stringify({ ...SITE, lead: ' ' }));
+  expect(() => build(onePhoto(dir), path.join(dir, 'out'), c)).toThrow(/lead/);
 });

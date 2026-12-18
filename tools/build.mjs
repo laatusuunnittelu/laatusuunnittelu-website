@@ -2,9 +2,10 @@
 //  1. copies site/ (page, styles, script, logos)
 //  2. makes web-sized gallery images (600px + 1600px, WebP + JPEG) from assets/photos/
 //  3. writes the gallery markup into dist/index.html, in the order of assets/photos/gallery.json
-// gallery.json is edited by Lasu in Pages CMS (see .pages.yml). The build checks it and stops with
+//  4. fills the page texts ({{key}} in site/index.html) from content/site.json
+// Both JSON files are edited by Lasu in Pages CMS (see .pages.yml). The build checks them and stops with
 // a clear message on mistakes, so a broken edit never replaces the live site.
-// Usage: npm run build   (options for tests: --gallery <file> --out <dir>)
+// Usage: npm run build   (options for tests: --gallery <file> --content <file> --out <dir>)
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -12,8 +13,9 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const { values: args } = parseArgs({ options: { gallery: { type: 'string' }, out: { type: 'string' } } });
+const { values: args } = parseArgs({ options: { gallery: { type: 'string' }, content: { type: 'string' }, out: { type: 'string' } } });
 const GALLERY = path.resolve(args.gallery ?? path.join(ROOT, 'assets/photos/gallery.json'));
+const CONTENT = path.resolve(args.content ?? path.join(ROOT, 'content/site.json'));
 const OUT = path.resolve(args.out ?? path.join(ROOT, 'dist'));
 const PHOTOS = path.join(ROOT, 'assets/photos');
 const MEDIA_PREFIX = '/photos/'; // = media.output in .pages.yml
@@ -38,6 +40,25 @@ items.forEach((it, i) => {
   if (!existsSync(file)) fail(`${n} (${it.title}): kuvatiedostoa ei löydy: ${it.image}`);
   it.file = file;
 });
+
+// --- read and check content/site.json (page texts) ---
+const failText = (msg) => { console.error(`\n✗ Sivuston tekstit: ${msg}\n`); process.exit(1); };
+let site;
+try {
+  site = JSON.parse(await fs.readFile(CONTENT, 'utf8'));
+} catch (e) {
+  failText(`site.json is not valid JSON (${e.message})`);
+}
+for (const [key, value] of Object.entries(site)) {
+  const empty = Array.isArray(value) ? !value.some((v) => String(v ?? '').trim()) : !String(value ?? '').trim();
+  if (empty) failText(`${key} puuttuu (tyhjä)`);
+}
+const texts = Object.fromEntries(Object.entries(site).filter(([, v]) => !Array.isArray(v)).map(([k, v]) => [k, esc(String(v).trim())]));
+const services = (site.services ?? []).map((s) => String(s ?? '').trim()).filter(Boolean);
+texts.services = services.map((s) => `<li>${esc(s)}</li>`).join('\n      ');
+texts.phone_href = `tel:${String(site.phone ?? '').replace(/[^\d+]/g, '')}`;
+const ig = String(site.instagram ?? '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/\/+$/, '');
+texts.instagram_url = `https://www.instagram.com/${encodeURIComponent(ig)}/`;
 
 // --- copy the static site ---
 await fs.rm(OUT, { recursive: true, force: true });
@@ -74,5 +95,9 @@ const indexFile = path.join(OUT, 'index.html');
 const html = await fs.readFile(indexFile, 'utf8');
 const marked = /(<!-- gallery:start[^>]*-->)[\s\S]*?(\s*<!-- gallery:end -->)/;
 if (!marked.test(html)) fail('site/index.html is missing the <!-- gallery:start --> / <!-- gallery:end --> markers');
-await fs.writeFile(indexFile, html.replace(marked, `$1\n${figures.join('\n')}$2`));
+let page = html.replace(marked, `$1\n${figures.join('\n')}$2`);
+const missing = new Set();
+page = page.replace(/\{\{(\w+)\}\}/g, (m, key) => (key in texts ? texts[key] : (missing.add(key), m)));
+if (missing.size) failText(`site.json is missing: ${[...missing].join(', ')}`);
+await fs.writeFile(indexFile, page);
 console.log(`✓ ${figures.length} photos → ${path.relative(ROOT, OUT) || OUT}`);

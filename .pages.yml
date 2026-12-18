@@ -8,6 +8,73 @@ media:
   maxsize: 25MB
 
 content:
+  - name: site
+    label: Sivuston tekstit
+    type: file
+    path: content/site.json
+    fields:
+      - name: lead
+        label: Iso otsikko (mintussa kortissa)
+        type: string
+        required: true
+      - name: intro
+        label: Esittelyteksti otsikon alla
+        type: text
+        required: true
+      - name: services
+        label: Palvelut
+        type: string
+        list: true
+        required: true
+      - name: gallery_title
+        label: Galleriaosion otsikko
+        type: string
+        required: true
+      - name: button
+        label: Yläreunan napin teksti
+        type: string
+        required: true
+      - name: contact_title
+        label: Yhteystieto-osion otsikko
+        type: string
+        required: true
+      - name: contact_text
+        label: Yhteystieto-osion teksti
+        type: text
+        required: true
+      - name: phone
+        label: Puhelinnumero (esim. +358 44 567 4986)
+        type: string
+        required: true
+      - name: email
+        label: Sähköposti
+        type: string
+        required: true
+      - name: instagram
+        label: Instagram-käyttäjänimi (ilman @)
+        type: string
+        required: true
+      - name: name
+        label: Nimi
+        type: string
+        required: true
+      - name: city
+        label: Kaupunki
+        type: string
+        required: true
+      - name: business_id
+        label: Y-tunnus
+        type: string
+        required: true
+      - name: seo_title
+        label: Hakukoneet – sivun otsikko (näkyy Googlessa ja selaimen välilehdellä)
+        type: string
+        required: true
+      - name: seo_description
+        label: Hakukoneet – kuvaus (näkyy Googlessa ja jaetuissa linkeissä)
+        type: text
+        required: true
+
   - name: gallery
     label: Galleria
     type: file

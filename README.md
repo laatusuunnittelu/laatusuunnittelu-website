@@ -4,13 +4,14 @@ One-page website for Lasu laatusuunnittelu. Plain HTML/CSS with a small gallery 
 
 ```
 site/            ← page source (published via dist/ after `npm run build`)
-  index.html     ← all text content
+  index.html     ← page layout; texts are {{placeholders}} filled from content/site.json
   css/style.css
   js/gallery.js  ← photo viewer (tap, swipe, arrow keys)
   img/           ← logos, favicon
 dist/            ← built site (generated, not in git)
 assets/source/   ← original logo PNGs
-assets/photos/   ← original project photos + gallery.json (edited in Pages CMS)
+content/site.json ← all page texts (edited in Pages CMS → Sivuston tekstit)
+assets/photos/   ← original project photos + gallery.json (edited in Pages CMS → Galleria)
 .pages.yml       ← Pages CMS configuration
 tools/           ← scripts that generate site/img/
 tests/           ← layout, mobile and gallery tests
@@ -18,7 +19,11 @@ tests/           ← layout, mobile and gallery tests
 
 ## Editing
 
-- **Text:** edit `site/index.html` and push to `main`. The site updates in about a minute.
+- **Texts (the easy way):** https://app.pagescms.org → *Sivuston tekstit*: headline, intro, services,
+  section titles, contact details, search-engine title and description. *Save*; the site updates in about a minute.
+  Behind the scenes they live in `content/site.json`; the build fills them into `site/index.html` (`{{key}}`),
+  makes the phone and Instagram links, and stops with a message if a text is empty.
+- **Layout/styles:** edit `site/index.html` / `site/css/style.css` and push to `main`.
 - **Gallery (the easy way):** sign in at https://app.pagescms.org with GitHub → *Galleria*. Add, remove,
   reorder photos and edit captions; *Save*. The site updates in about a minute.
   Behind the scenes: originals live in `assets/photos/`, order and captions in `assets/photos/gallery.json`,
