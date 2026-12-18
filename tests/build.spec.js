@@ -112,6 +112,40 @@ test('card colours come from site.json; text colour adapts to light or dark back
 test('default colours: mint card with dark text, dark contact card with light text', () => {
   expect(SITE.card_color).toBe('#bfe8d6');
   expect(SITE.contact_color).toBe('#121212');
+  expect(SITE.card_color_custom ?? '').toBe('');
+  expect(SITE.contact_color_custom ?? '').toBe('');
+});
+
+test('Pages CMS offers colour dropdowns (default first) plus an optional own-colour field', () => {
+  const cfg = fs.readFileSync(path.join(ROOT, '.pages.yml'), 'utf8');
+  for (const [key, def] of [['card_color', '#bfe8d6'], ['contact_color', '#121212']]) {
+    const block = cfg.split(`- name: ${key}\n`)[1].split('- name:')[0];
+    expect(block).toMatch(/type: select/);
+    const first = block.match(/value: '(#[0-9a-f]{6})'/);
+    expect(first[1]).toBe(def);
+    expect((block.match(/value: '#[0-9a-f]{6}'/g) ?? []).length).toBeGreaterThanOrEqual(5);
+    const own = cfg.split(`- name: ${key}_custom\n`)[1].split('- name:')[0];
+    expect(own).toMatch(/type: string/);
+    expect(own).toMatch(/pattern:/);
+    expect(own).not.toMatch(/required: true/);
+  }
+});
+
+test('an own colour overrides the dropdown; empty own colour uses the dropdown', () => {
+  const dir = tmp();
+  const c = path.join(dir, 'site.json');
+  fs.writeFileSync(c, JSON.stringify({ ...SITE, card_color: '#bfe8d6', card_color_custom: '#FFCC00', contact_color: '#1f3a5f', contact_color_custom: '' }));
+  build(onePhoto(dir), path.join(dir, 'out'), c);
+  const html = fs.readFileSync(path.join(dir, 'out/index.html'), 'utf8');
+  expect(html).toContain('--card: #ffcc00');
+  expect(html).toContain('--contact: #1f3a5f');
+});
+
+test('build stops with a clear message on an invalid own colour', () => {
+  const dir = tmp();
+  const c = path.join(dir, 'site.json');
+  fs.writeFileSync(c, JSON.stringify({ ...SITE, contact_color_custom: 'sininen' }));
+  expect(() => build(onePhoto(dir), path.join(dir, 'out'), c)).toThrow(/contact_color_custom/);
 });
 
 test('build stops with a clear message on an invalid colour', () => {

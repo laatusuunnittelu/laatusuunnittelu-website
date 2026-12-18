@@ -49,12 +49,20 @@ try {
 } catch (e) {
   failText(`site.json is not valid JSON (${e.message})`);
 }
+const OPTIONAL = new Set(['card_color_custom', 'contact_color_custom']);
 for (const [key, value] of Object.entries(site)) {
+  if (OPTIONAL.has(key)) continue;
   const empty = Array.isArray(value) ? !value.some((v) => String(v ?? '').trim()) : !String(value ?? '').trim();
   if (empty) failText(`${key} puuttuu (tyhjä)`);
 }
 // Colours: #rgb or #rrggbb. Text on top is light or dark depending on the background's brightness.
+// An own colour (…_custom), if filled in, overrides the dropdown choice.
 const tone = (key) => {
+  const own = String(site[`${key}_custom`] ?? '').trim();
+  if (own) {
+    if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(own)) failText(`${key}_custom: väri pitää antaa muodossa #rrggbb (esim. #ffcc00), nyt "${own}"`);
+    site[key] = own;
+  }
   let c = String(site[key] ?? '').trim().toLowerCase();
   if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(c)) failText(`${key}: väri pitää antaa muodossa #rrggbb (esim. #bfe8d6), nyt "${site[key]}"`);
   if (c.length === 4) c = '#' + [...c.slice(1)].map((h) => h + h).join('');

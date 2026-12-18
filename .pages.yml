@@ -22,9 +22,28 @@ content:
         type: text
         required: true
       - name: card_color
-        label: Yläkortin taustaväri (esim. #bfe8d6 – logon ja tekstin väri valitaan automaattisesti)
-        type: string
+        label: Yläkortin taustaväri (logon ja tekstin väri valitaan automaattisesti)
+        type: select
         required: true
+        options:
+          values:
+            - { value: '#bfe8d6', label: 'Minttu (oletus)' }
+            - { value: '#efe6d8', label: 'Hiekka' }
+            - { value: '#f6d5c3', label: 'Persikka' }
+            - { value: '#f4d6dc', label: 'Vaaleanpunainen' }
+            - { value: '#ddd6f0', label: 'Laventeli' }
+            - { value: '#cfe3f2', label: 'Taivaansininen' }
+            - { value: '#f5e7a1', label: 'Sitruuna' }
+            - { value: '#ffffff', label: 'Valkoinen' }
+            - { value: '#6b7a4f', label: 'Oliivi (tumma)' }
+            - { value: '#1f3a5f', label: 'Yönsininen (tumma)' }
+            - { value: '#121212', label: 'Musta (tumma)' }
+      - name: card_color_custom
+        label: Oma yläkortin väri (valinnainen, esim. #ffcc00 – ohittaa yllä valitun värin; jätä tyhjäksi)
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: Anna väri muodossa #rrggbb, esim. #ffcc00 – tai jätä tyhjäksi
       - name: services
         label: Palvelut
         type: string
@@ -47,9 +66,24 @@ content:
         type: text
         required: true
       - name: contact_color
-        label: Yhteystietokortin taustaväri (esim. #121212 – tekstin väri valitaan automaattisesti)
-        type: string
+        label: Yhteystietokortin taustaväri (tekstin väri valitaan automaattisesti)
+        type: select
         required: true
+        options:
+          values:
+            - { value: '#121212', label: 'Musta (oletus)' }
+            - { value: '#1f3a5f', label: 'Yönsininen' }
+            - { value: '#1f3d33', label: 'Metsänvihreä' }
+            - { value: '#3a3a3a', label: 'Grafiitti' }
+            - { value: '#5a1f2b', label: 'Viininpunainen' }
+            - { value: '#efe6d8', label: 'Hiekka (vaalea)' }
+            - { value: '#f2f4f3', label: 'Vaaleanharmaa (vaalea)' }
+      - name: contact_color_custom
+        label: Oma yhteystietokortin väri (valinnainen, esim. #ffcc00 – ohittaa yllä valitun värin; jätä tyhjäksi)
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: Anna väri muodossa #rrggbb, esim. #ffcc00 – tai jätä tyhjäksi
       - name: phone
         label: Puhelinnumero (esim. +358 44 567 4986)
         type: string
