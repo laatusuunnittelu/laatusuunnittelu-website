@@ -6,7 +6,7 @@ Lead: Laatusuunnittelu.fi uusi verkkosivu · rex: laatusuunnittelu-website
 - (nothing in progress)
 
 ## Waiting on Markus
-- HTTPS: GitHub certificate for laatusuunnittelu.fi still pending (DNS switched 2026-12-18 15.53). Lasu clicks "Check again", then ticks Enforce HTTPS in Settings → Pages. A watcher sends a Hermes push when it works.
+- HTTPS: works since 2026-12-18 22.57 (Let's Encrypt, covers apex + www, renews automatically). Lasu still ticks Enforce HTTPS in Settings → Pages.
 - Pages CMS: first test edit together with Lasu once HTTPS works.
 - Wix: turn off the plan's auto-renew in a few days (docs/domain-checklist.md, step 13).
 
