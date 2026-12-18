@@ -81,7 +81,7 @@ Goal: laatusuunnittelu.fi shows the new site, and email to lassi@laatusuunnittel
 
 ## Afterwards
 
-- [ ] **13. Wait a few days** with everything working, then **cancel the Wix plan.** Check first that cancelling doesn't also cancel the domain or email (the domain is at Domainkeskus, so it shouldn't).
+- [ ] **13. Wait a few days** with everything working, then **cancel the Wix plan.** The domain is at Domainkeskus, and Google Workspace is billed directly by Google (Lasu confirmed on 2026-12-18), so cancelling Wix affects neither.
 - [ ] **14. Optional:** Lasu's GitHub **profile settings → Pages → Add a verified domain** → add the TXT record it gives in Domainkeskus. This stops anyone else from using the domain on GitHub.
 
 ---
