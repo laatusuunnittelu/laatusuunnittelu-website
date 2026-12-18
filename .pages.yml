@@ -26,7 +26,7 @@ content:
         label: Paikka (esim. Helsinki)
         type: string
       - name: credit
-        label: Kuvaaja (esim. Kuva Emmi K.)
+        label: Kuvaaja (valinnainen)
         type: string
 
 settings:

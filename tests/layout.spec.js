@@ -52,7 +52,7 @@ test('content: services, contact links, images', async ({ page }) => {
   await expect(page.locator(`#yhteystiedot a[href="https://www.instagram.com/laatusuunnittelu/"]`)).toBeVisible();
   await expect(page.getByText('2882669-9')).toBeVisible();
   await expect(page.locator('#galleria a')).toHaveCount(21);
-  await expect(page.getByText('Kuva Emmi K.').first()).toBeAttached();
+  await expect(page.getByText('Kuva Emmi K.')).toHaveCount(0);
   for (const img of await page.locator('img').all()) {
     const alt = await img.getAttribute('alt');
     expect(alt !== null && (alt.length > 0 || (await img.getAttribute('aria-hidden')) === 'true')).toBe(true);

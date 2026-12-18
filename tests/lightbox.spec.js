@@ -62,8 +62,8 @@ test('page does not scroll behind the open photo', async ({ page }) => {
   await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
 });
 
-test('photo credit is shown in the large view', async ({ page }) => {
+test('large view shows the caption without a photo credit', async ({ page }) => {
   await page.locator('#galleria a').nth(2).click();
   await expect(dialog(page)).toContainText('Kierrätyskeskus, Vantaa');
-  await expect(dialog(page)).toContainText('Kuva Emmi K.');
+  await expect(dialog(page).locator('.lightbox-caption span')).toHaveCount(0);
 });

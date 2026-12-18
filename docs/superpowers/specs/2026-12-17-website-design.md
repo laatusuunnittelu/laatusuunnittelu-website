@@ -35,7 +35,7 @@ faster site with a light facelift. Same content as today, no new features.
   "lasu / laatusuunnittelu" wordmark large and centred, the bearded illustration faint behind
   it, the six services centred below. Light geometric sans (Jost).
 - **Gallery:** all 21 original photos from the old site (10 projects, captions and
-  "Kuva Emmi K." credits kept, list in `assets/photos/gallery.json`) as a horizontal strip of
+  list in `assets/photos/gallery.json`) as a horizontal strip of
   tall cropped thumbnails, swipeable on phones; tapping opens the full uncropped photo.
 - **Contact:** centred, labelled (puhelin / email / Y-tunnus) like the old site, plus Instagram.
 - **Services:** "arkkitehtuuripienoismallit" replaced by "huonekalujen valmistus".
