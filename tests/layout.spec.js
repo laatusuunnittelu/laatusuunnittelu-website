@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
 const WIDTHS = [360, 390, 768, 1280];
-const SERVICES = ['muotoilu', 'tila- ja sisustussuunnittelu', 'kiinto- ja irtokalustesuunnittelu', 'sisustustoteutukset', 'arkkitehtuuripienoismallit', '3D-mallinnus ja visualisoinnit'];
+const SERVICES = ['muotoilu', 'tila- ja sisustussuunnittelu', 'kiinto- ja irtokalustesuunnittelu', 'sisustustoteutukset', 'huonekalujen valmistus', '3D-mallinnus ja visualisoinnit'];
 
 for (const width of WIDTHS) {
   test.describe(`${width}px`, () => {

@@ -10,7 +10,7 @@
     "test": "playwright test",
     "logos": "node tools/trace-logos.mjs",
     "images": "node tools/build-images.mjs",
-    "serve": "python3 -m http.server 4173 --directory site"
+    "serve": "node tools/serve.mjs 4173"
   },
   "keywords": [],
   "author": "",

@@ -27,7 +27,7 @@ tests/           ← layout, mobile and gallery tests
 ```bash
 npm install
 npx playwright install chromium webkit   # first time only
-npm run serve      # http://localhost:4173
+npm run serve      # http://localhost:4173 (tests use their own server on 4174)
 npm test           # layout at 360/390/768/1280px, gallery, metadata
 ```
 

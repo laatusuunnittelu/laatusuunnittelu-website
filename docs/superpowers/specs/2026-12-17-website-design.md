@@ -34,7 +34,7 @@ faster site with a light facelift. Same content as today, no new features.
   (technical-drawing feel), large lowercase headings in Space Grotesk. The script
   "lasu" logo sits top-left and provides the warmth against the strict grid.
 - **Sections (one page, anchor nav):** header with logo + `galleria` / `yhteystiedot`
-  → hero heading + services list (the six current services) → gallery grid
+  → hero heading + services list (six services; "arkkitehtuuripienoismallit" replaced by "huonekalujen valmistus" on 2026-12-18) → gallery grid
   (project name + city captions, click to enlarge) → contact (Lassi, phone, email
   as `tel:`/`mailto:` links, Y-tunnus 2882669-9, Instagram) → footer.
 - **Content:** carried over from the current site; Finnish only.

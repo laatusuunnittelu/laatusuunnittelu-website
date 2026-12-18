@@ -13,11 +13,13 @@ test('a slightly diagonal touch swipe still changes the photo', async ({ page, b
   await expect(page.locator('dialog.lightbox img')).toHaveAttribute('src', /pien-brewpub-2-1600/);
 });
 
-test('keyboard focus ring is visible on the dark lightbox', async ({ page }) => {
+test('keyboard focus ring is visible on the dark lightbox', async ({ page, browserName }) => {
   await page.goto('./');
   await page.locator('#galleria a').first().focus();
   await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab');
+  await expect(page.locator('dialog.lightbox')).toBeVisible();
+  // Safari only Tabs to buttons with Option+Tab (its default setting)
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   const color = await page.evaluate(() => getComputedStyle(document.activeElement).outlineColor);
   expect(color).toBe('rgb(255, 255, 255)');
 });
