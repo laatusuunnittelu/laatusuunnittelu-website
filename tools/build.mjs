@@ -53,9 +53,23 @@ for (const [key, value] of Object.entries(site)) {
   const empty = Array.isArray(value) ? !value.some((v) => String(v ?? '').trim()) : !String(value ?? '').trim();
   if (empty) failText(`${key} puuttuu (tyhjä)`);
 }
+// Colours: #rgb or #rrggbb. Text on top is light or dark depending on the background's brightness.
+const tone = (key) => {
+  let c = String(site[key] ?? '').trim().toLowerCase();
+  if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(c)) failText(`${key}: väri pitää antaa muodossa #rrggbb (esim. #bfe8d6), nyt "${site[key]}"`);
+  if (c.length === 4) c = '#' + [...c.slice(1)].map((h) => h + h).join('');
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  site[key] = c;
+  return lum > 0.18 ? 'on-light' : 'on-dark'; // ≈ the point where black and white text have equal contrast
+};
+const cardTone = tone('card_color');
+const contactTone = tone('contact_color');
 const texts = Object.fromEntries(Object.entries(site).filter(([, v]) => !Array.isArray(v)).map(([k, v]) => [k, esc(String(v).trim())]));
 const services = (site.services ?? []).map((s) => String(s ?? '').trim()).filter(Boolean);
 texts.services = services.map((s) => `<li>${esc(s)}</li>`).join('\n      ');
+texts.card_tone = cardTone;
+texts.contact_tone = contactTone;
 texts.phone_href = `tel:${String(site.phone ?? '').replace(/[^\d+]/g, '')}`;
 const ig = String(site.instagram ?? '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/\/+$/, '');
 texts.instagram_url = `https://www.instagram.com/${encodeURIComponent(ig)}/`;

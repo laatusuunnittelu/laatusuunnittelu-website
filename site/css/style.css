@@ -1,7 +1,8 @@
 /* laatusuunnittelu – look "Minttu" (mockup 04f): white page, mint card with the wordmark, figure faint behind it. Mobile first. */
 :root {
   --ink: #121212;
-  --mint: #bfe8d6;
+  --card: #bfe8d6;     /* overridden from content/site.json (card_color) */
+  --contact: #121212;  /* overridden from content/site.json (contact_color) */
   --muted: #5f6b66;
   --pad: clamp(16px, 4vw, 48px);
   --font: "Jost", "Futura", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -30,7 +31,7 @@ header { display: flex; justify-content: flex-end; padding: 16px var(--pad); }
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   margin: 0 var(--pad); padding: 56px 24px 48px; border-radius: 28px;
-  background: var(--mint); text-align: center;
+  background: var(--card); text-align: center;
   display: flex; flex-direction: column; align-items: center;
 }
 .hero-bg {
@@ -59,19 +60,32 @@ section > h2 { font-weight: 500; font-size: 1.75rem; }
 /* Contact: dark card */
 #yhteystiedot {
   margin: 56px var(--pad) 40px; padding: 36px 24px; border-radius: 28px;
-  background: var(--ink); color: #fff; display: grid; gap: 24px;
+  background: var(--contact); color: #fff; display: grid; gap: 24px;
 }
-#yhteystiedot h2 { color: var(--mint); margin-bottom: 8px; }
+#yhteystiedot h2 { color: var(--card); margin-bottom: 8px; }
 .invite { margin: 0; color: #ccc; }
 .contact-links { display: grid; gap: 10px; }
 .contact-links a {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  min-height: 56px; padding: 12px 18px; border-radius: 16px; background: #262626; font-size: 1.125rem;
+  min-height: 56px; padding: 12px 18px; border-radius: 16px; background: rgba(255, 255, 255, .1); font-size: 1.125rem;
 }
 .contact-links a::after { content: "→"; }
-.contact-links a:hover { background: #333; }
-#yhteystiedot :focus-visible { outline-color: var(--mint); }
+.contact-links a:hover { background: rgba(255, 255, 255, .18); }
+#yhteystiedot :focus-visible { outline-color: currentColor; }
 .company { margin: 8px 0 0; color: #9aa; font-size: 1rem; }
+
+/* Automatic text colours for the CMS-chosen backgrounds */
+.hero.on-dark { color: #fff; }
+.hero.on-dark .wordmark { filter: invert(1); }
+.hero.on-dark .intro { color: rgba(255, 255, 255, .8); }
+.hero.on-dark .hero-bg { mix-blend-mode: screen; filter: invert(1); }
+#yhteystiedot.on-light { color: var(--ink); }
+#yhteystiedot.on-light h2 { color: var(--ink); }
+#yhteystiedot.on-light .invite { color: #333; }
+#yhteystiedot.on-light .company { color: #555; }
+#yhteystiedot.on-light .contact-links a { background: rgba(0, 0, 0, .07); }
+#yhteystiedot.on-light .contact-links a:hover { background: rgba(0, 0, 0, .12); }
+#yhteystiedot.on-dark.card-on-dark h2 { color: #fff; } /* a dark card colour would vanish as the heading on a dark contact card */
 
 @media (min-width: 900px) {
   .hero { padding: 72px 24px 64px; }

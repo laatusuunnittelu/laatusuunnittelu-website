@@ -20,7 +20,7 @@ tests/           ← layout, mobile and gallery tests
 ## Editing
 
 - **Texts (the easy way):** https://app.pagescms.org → *Sivuston tekstit*: headline, intro, services,
-  section titles, contact details, search-engine title and description. *Save*; the site updates in about a minute.
+  section titles, the two card colours (text colour adapts automatically), contact details, search-engine title and description. *Save*; the site updates in about a minute.
   Behind the scenes they live in `content/site.json`; the build fills them into `site/index.html` (`{{key}}`),
   makes the phone and Instagram links, and stops with a message if a text is empty.
 - **Layout/styles:** edit `site/index.html` / `site/css/style.css` and push to `main`.

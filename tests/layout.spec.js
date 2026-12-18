@@ -115,3 +115,10 @@ test('contact block greets and invites', async ({ page }) => {
   await expect(page.locator('#yhteystiedot')).toContainText('Kerro ideastasi, niin suunnitellaan lisää.');
   await expect(page.locator('#yhteystiedot img')).toHaveCount(0);
 });
+
+test('default look: mint card has dark text, contact card is dark with light text', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.hero .lead')).toHaveCSS('color', 'rgb(18, 18, 18)');
+  await expect(page.locator('#yhteystiedot')).toHaveCSS('background-color', 'rgb(18, 18, 18)');
+  await expect(page.locator('#yhteystiedot .contact-links a').first()).toHaveCSS('color', 'rgb(255, 255, 255)');
+});

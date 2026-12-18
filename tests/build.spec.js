@@ -95,3 +95,28 @@ test('build stops with a clear message when a page text is missing', () => {
   fs.writeFileSync(c, JSON.stringify({ ...SITE, lead: ' ' }));
   expect(() => build(onePhoto(dir), path.join(dir, 'out'), c)).toThrow(/lead/);
 });
+
+test('card colours come from site.json; text colour adapts to light or dark backgrounds', () => {
+  const dir = tmp();
+  const c = path.join(dir, 'site.json');
+  fs.writeFileSync(c, JSON.stringify({ ...SITE, card_color: '#123456', contact_color: '#FFFFFF' }));
+  build(onePhoto(dir), path.join(dir, 'out'), c);
+  const html = fs.readFileSync(path.join(dir, 'out/index.html'), 'utf8');
+  expect(html).toContain('--card: #123456');
+  expect(html).toContain('--contact: #ffffff');
+  expect(html).toMatch(/class="hero[^"]*\bon-dark\b/);
+  expect(html).toMatch(/id="yhteystiedot"[^>]*class="[^"]*\bon-light\b/);
+  expect(html).toMatch(/id="yhteystiedot"[^>]*class="[^"]*\bcard-on-dark\b/); // lets CSS keep the heading visible
+});
+
+test('default colours: mint card with dark text, dark contact card with light text', () => {
+  expect(SITE.card_color).toBe('#bfe8d6');
+  expect(SITE.contact_color).toBe('#121212');
+});
+
+test('build stops with a clear message on an invalid colour', () => {
+  const dir = tmp();
+  const c = path.join(dir, 'site.json');
+  fs.writeFileSync(c, JSON.stringify({ ...SITE, card_color: 'punainen' }));
+  expect(() => build(onePhoto(dir), path.join(dir, 'out'), c)).toThrow(/card_color/);
+});

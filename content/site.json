@@ -4,6 +4,7 @@
   "button": "Ota yhteyttä",
   "lead": "Kahviloista toimistoihin.",
   "intro": "Tila- ja sisustussuunnittelua, kalusteita ja huonekalujen valmistusta Helsingissä.",
+  "card_color": "#bfe8d6",
   "services": [
     "muotoilu",
     "tila- ja sisustussuunnittelu",
@@ -15,6 +16,7 @@
   "gallery_title": "Töitä",
   "contact_title": "Moi!",
   "contact_text": "Kerro ideastasi, niin suunnitellaan lisää.",
+  "contact_color": "#121212",
   "phone": "+358 44 567 4986",
   "email": "lassi@laatusuunnittelu.fi",
   "instagram": "laatusuunnittelu",

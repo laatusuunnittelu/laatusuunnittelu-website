@@ -21,6 +21,10 @@ content:
         label: Esittelyteksti otsikon alla
         type: text
         required: true
+      - name: card_color
+        label: Yläkortin taustaväri (esim. #bfe8d6 – logon ja tekstin väri valitaan automaattisesti)
+        type: string
+        required: true
       - name: services
         label: Palvelut
         type: string
@@ -41,6 +45,10 @@ content:
       - name: contact_text
         label: Yhteystieto-osion teksti
         type: text
+        required: true
+      - name: contact_color
+        label: Yhteystietokortin taustaväri (esim. #121212 – tekstin väri valitaan automaattisesti)
+        type: string
         required: true
       - name: phone
         label: Puhelinnumero (esim. +358 44 567 4986)
